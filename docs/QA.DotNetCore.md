@@ -28,6 +28,10 @@
 
 ## История версий
 
+### 3.5.0
+
+* Переход с `System.Data.SqlClient` на `Microsoft.Data.SqlClient`
+
 ### 3.4.1
 
 * Убран deprecated пакет из зависимостей

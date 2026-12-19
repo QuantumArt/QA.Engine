@@ -70,7 +70,7 @@ namespace QA.DotNetCore.Engine.CacheTags.Configuration
                 {
                     var rabbitMqSettings = context.GetRequiredService<IOptions<RabbitMqSettings>>().Value;
 
-                    factoryConfig.UseRetry(retry => retry.Interval(
+                    factoryConfig.UseMessageRetry(retry => retry.Interval(
                         rabbitMqSettings.RetryLimit,
                         rabbitMqSettings.RetryDelay));
 

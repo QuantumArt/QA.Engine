@@ -1,9 +1,7 @@
 using System;
-using System.Runtime.Serialization;
 
 namespace QA.DotNetCore.Caching.Distributed.Internals
 {
-    [Serializable]
     internal class CacheDataSerializationException<TValue> : ApplicationException
     {
         public TValue Value { get; }
@@ -12,7 +10,5 @@ namespace QA.DotNetCore.Caching.Distributed.Internals
         {
             Value = value;
         }
-
-        protected CacheDataSerializationException(SerializationInfo info, StreamingContext context) : base(info, context) { }
     }
 }

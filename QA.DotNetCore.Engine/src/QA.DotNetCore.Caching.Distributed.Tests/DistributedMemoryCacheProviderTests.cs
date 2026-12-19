@@ -256,7 +256,7 @@ public class DistributedMemoryCacheProviderTests
             expiry,
             () =>
             {
-                Assert.True(false, "Duplicate call of the data factory when already locked.");
+                Assert.Fail("Duplicate call of the data factory when already locked.");
                 return GetRandomData();
             },
             _lockTimeout);
@@ -314,7 +314,7 @@ public class DistributedMemoryCacheProviderTests
                 expiry,
                 () =>
                 {
-                    Assert.True(false, "Duplicate call of the data factory when already locked.");
+                    Assert.Fail("Duplicate call of the data factory when already locked.");
                     return GetRandomData();
                 },
                 _lockTimeout);
@@ -398,7 +398,7 @@ public class DistributedMemoryCacheProviderTests
                     }
                 }
 
-                return null;
+                return null!;
             });
         }
 
@@ -430,7 +430,7 @@ public class DistributedMemoryCacheProviderTests
         _mockRepository.VerifyAll();
 
         static IEnumerable<string> GetValues(IEnumerable<string> requestedKeys) =>
-            requestedKeys.Select(_ => (string) null);
+            requestedKeys.Select<string, string>(_ => null!);
 
         static IEnumerable<bool> GetFlags(IEnumerable<string> requestedKeys, CancellationToken _) =>
             requestedKeys.Select(_ => false);

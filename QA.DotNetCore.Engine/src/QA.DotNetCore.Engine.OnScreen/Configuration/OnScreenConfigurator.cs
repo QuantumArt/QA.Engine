@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.FileProviders;
@@ -7,7 +7,6 @@ using QA.DotNetCore.Engine.Persistent.Interfaces;
 using Quantumart.QPublishing.Authentication;
 using Quantumart.QPublishing.Database;
 using System;
-using Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation;
 
 namespace QA.DotNetCore.Engine.OnScreen.Configuration
 {
@@ -63,7 +62,10 @@ namespace QA.DotNetCore.Engine.OnScreen.Configuration
             var onScreenAssembly = typeof(OnScreenViewComponent).Assembly;
             mvcBuilder.AddApplicationPart(onScreenAssembly);
 
-            services.Configure<MvcRazorRuntimeCompilationOptions>(o => { o.FileProviders.Add(new EmbeddedFileProvider(onScreenAssembly)); });
+            // Embedded OnScreen views still need a FileProvider; RuntimeCompilation API is obsolete (ASPDEPR003) but has no drop-in replacement for this case.
+#pragma warning disable ASPDEPR003
+            services.Configure<MvcRazorRuntimeCompilationOptions>(o => o.FileProviders.Add(new EmbeddedFileProvider(onScreenAssembly)));
+#pragma warning restore ASPDEPR003
         }
     }
 }

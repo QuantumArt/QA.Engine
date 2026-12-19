@@ -28,6 +28,13 @@
 
 ## История версий
 
+### 3.6.0
+
+* Переход на .NET 10
+* Обновлены `Microsoft.Data.SqlClient` до 8.0.0, `Npgsql` до 10.0.1, `Microsoft.Extensions.*` / RuntimeCompilation до 10
+* Обновлён `Quantumart.AspNetCore` до 6.4.0
+* В DemoWebApplication обновлён `NLog.Web.AspNetCore` до 6.3.0
+
 ### 3.5.0
 
 * Переход с `System.Data.SqlClient` на `Microsoft.Data.SqlClient`
